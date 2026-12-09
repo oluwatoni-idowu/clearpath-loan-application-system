@@ -9,24 +9,25 @@ If the officer account already exists, changing the configuration password will 
 
 New registrations are always customer accounts. Customers cannot promote themselves to officer through the website.
 
+
 ## Screenshots
 
 The following screenshots demonstrate the main features of ClearPath Loans.
 
 ### Homepage
-![ClearPath Loans Homepage](screenshots/01-homepage.png)
+![ClearPath Loans Homepage](Loan_Application_Web_System/screenshots/01-homepage.png.png)
 
 ### Customer Dashboard
-![Customer Dashboard](screenshots/02-customer-dashboard.png)
+![Customer Dashboard](Loan_Application_Web_System/screenshots/02-customer-dashboard.png.png)
 
 ### Loan Application Form
-![Loan Application Form](screenshots/03-loan-application-form.png)
+![Loan Application Form](Loan_Application_Web_System/screenshots/03-loan-application-form.png.png)
 
 ### Officer Dashboard
-![Officer Dashboard](screenshots/04-officer-dashboard.png)
+![Officer Dashboard](Loan_Application_Web_System/screenshots/04-officer-dashboard.png.png)
 
 ### Officer Application Review
-![Officer Application Details](screenshots/05-officer-review-details.png)
+![Officer Application Details](Loan_Application_Web_System/screenshots/05-officer-review-details.png.png)
 
 ### Officer Review Decision
-![Officer Review Decision](screenshots/06-officer-review-decision.png)
+![Officer Review Decision](Loan_Application_Web_System/screenshots/06-officer-review-decision.png.png)
