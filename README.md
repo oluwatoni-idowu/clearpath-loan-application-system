@@ -28,4 +28,5 @@ The following screenshots demonstrate the main features of ClearPath Loans.
 ### Officer Application Review
 ![Officer Application Details](screenshots/05-officer-review-details.png)
 
+### Officer Review Decision
 ![Officer Review Decision](screenshots/06-officer-review-decision.png)
