@@ -1,0 +1,31 @@
+
+# Private database configuration
+src/main/resources/application.properties
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java and Maven build files
+target/
+*.class
+*.jar
+*.war
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.project
+.classpath
+.settings/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

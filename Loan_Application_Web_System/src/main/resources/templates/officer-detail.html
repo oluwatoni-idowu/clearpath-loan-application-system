@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review application | ClearPath Loans</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-page">
+
+<header class="app-topbar">
+    <a class="brand" th:href="@{/officer/dashboard}">
+        <span class="brand-mark">C</span>
+        <span>clearpath<span class="brand-light">.loans</span></span>
+    </a>
+
+    <nav class="app-nav">
+        <a class="active" th:href="@{/officer/dashboard}">Dashboard</a>
+    </nav>
+
+    <div class="user-menu">
+        <span class="user-avatar officer-avatar">O</span>
+        <span class="user-name" th:text="${signedInName}">Officer</span>
+        <a class="logout-link" th:href="@{/logout}">Sign out</a>
+    </div>
+</header>
+
+<main class="dashboard-wrap narrow-wrap">
+
+    <div class="page-title-row">
+        <div>
+            <a class="back-link" th:href="@{/officer/dashboard}">← Back to applications</a>
+            <span class="eyebrow">APPLICATION REVIEW</span>
+            <h1 th:text="${loanApplication.applicationNumber}">LN-00000000</h1>
+            <p>Review the customer's information and update the application status.</p>
+        </div>
+
+        <span class="status-pill"
+              th:classappend="${loanApplication.status.toString().toLowerCase()}"
+              th:text="${loanApplication.status.toString().replace('_',' ')}">
+            PENDING
+        </span>
+    </div>
+
+    <div class="alert alert-success"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="alert alert-error"
+         th:if="${pageError}"
+         th:text="${pageError}">
+    </div>
+
+    <section class="content-card detail-card">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">CUSTOMER INFORMATION</span>
+                <h2 th:text="${loanApplication.customer.fullName}">Customer Name</h2>
+                <p class="muted" th:text="${loanApplication.customer.email}">
+                    customer@email.com
+                </p>
+            </div>
+        </div>
+
+        <div class="detail-grid">
+
+            <div>
+                <small>PHONE</small>
+                <b th:text="${#strings.isEmpty(loanApplication.customer.phone) ? 'Not provided' : loanApplication.customer.phone}">
+                    Not provided
+                </b>
+            </div>
+
+            <div>
+                <small>DATE SUBMITTED</small>
+                <b th:text="${#temporals.format(loanApplication.createdAt,'dd MMM yyyy, HH:mm')}">
+                    Date
+                </b>
+            </div>
+
+            <div>
+                <small>REQUESTED AMOUNT</small>
+                <b th:text="${'₦' + #numbers.formatDecimal(loanApplication.amount,1,'COMMA',2,'POINT')}">
+                    ₦0.00
+                </b>
+            </div>
+
+            <div>
+                <small>MONTHLY INCOME (STATED)</small>
+                <b th:text="${'₦' + #numbers.formatDecimal(loanApplication.monthlyIncome,1,'COMMA',2,'POINT')}">
+                    ₦0.00
+                </b>
+            </div>
+
+            <div>
+                <small>EMPLOYMENT STATUS</small>
+                <b th:text="${loanApplication.employmentStatus}">Status</b>
+            </div>
+
+            <div>
+                <small>REPAYMENT PERIOD</small>
+                <b th:text="${loanApplication.repaymentMonths + ' months'}">
+                    12 months
+                </b>
+            </div>
+
+        </div>
+
+        <div class="purpose-box">
+            <small>LOAN PURPOSE</small>
+            <p th:text="${loanApplication.purpose}">Purpose description</p>
+        </div>
+
+    </section>
+
+    <section class="content-card review-card">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">OFFICER ACTION</span>
+                <h2>Update application</h2>
+                <p>Choose the new status and optionally leave a note for the customer.</p>
+            </div>
+        </div>
+
+        <form th:action="@{/officer/applications/{id}/review(id=${loanApplication.id})}"
+              method="post"
+              class="form-stack">
+
+            <label>
+                Application status
+
+                <select name="status">
+
+                    <option value="UNDER_REVIEW"
+                            th:selected="${loanApplication.status.toString() == 'UNDER_REVIEW'}">
+                        Under review
+                    </option>
+
+                    <option value="APPROVED"
+                            th:selected="${loanApplication.status.toString() == 'APPROVED'}">
+                        Approved
+                    </option>
+
+                    <option value="REJECTED"
+                            th:selected="${loanApplication.status.toString() == 'REJECTED'}">
+                        Rejected
+                    </option>
+
+                </select>
+            </label>
+
+            <label>
+                Note for customer
+                <span class="optional">Optional</span>
+
+                <textarea name="note"
+                          rows="3"
+                          maxlength="1000"
+                          placeholder="Add a short explanation or next step..."
+                          th:text="${loanApplication.officerNote}">
+                </textarea>
+            </label>
+
+            <div class="form-actions">
+                <a class="button button-outline" th:href="@{/officer/dashboard}">
+                    Cancel
+                </a>
+
+                <button class="button" type="submit">
+                    Save decision <span>→</span>
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    ClearPath Loans
+    <span>Student portfolio demonstration · Not a real lending service</span>
+</footer>
+
+</body>
+</html>

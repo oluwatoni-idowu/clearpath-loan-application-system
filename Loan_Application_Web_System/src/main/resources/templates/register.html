@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Create account | ClearPath Loans</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="auth-page"><header class="topbar auth-nav"><a class="brand" th:href="@{/}"><span class="brand-mark">C</span><span>clearpath<span class="brand-light">.loans</span></span></a><a class="text-link" th:href="@{/}">← Back to home</a></header>
+<main class="auth-shell register-shell"><section class="auth-aside"><div class="aside-orb"></div><span class="eyebrow eyebrow-white">START WITH THE BASICS</span><h1>A simpler<br>application<br><span>starts here.</span></h1><p>Create your customer account to submit a loan request and follow its progress online.</p><div class="aside-mini"><span>✓</span><div><b>Quick account setup</b><small>Your details stay connected to your applications.</small></div></div></section>
+<section class="auth-form-panel"><div class="form-heading"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p>It only takes a few details to get started.</p></div>
+<div class="alert alert-error" th:if="${pageError}" th:text="${pageError}"></div>
+<form th:action="@{/register}" th:object="${registerForm}" method="post" class="form-stack">
+<label>Full name<input type="text" th:field="*{fullName}" placeholder="Your full name" autocomplete="name"><small class="field-error" th:errors="*{fullName}"></small></label>
+<label>Email address<input type="email" th:field="*{email}" placeholder="you@example.com" autocomplete="email"><small class="field-error" th:errors="*{email}"></small></label>
+<label>Phone number <span class="optional">Optional</span><input type="tel" th:field="*{phone}" placeholder="e.g. 08012345678" autocomplete="tel"><small class="field-error" th:errors="*{phone}"></small></label>
+<div class="form-grid"><label>Password<input type="password" th:field="*{password}" placeholder="At least 8 characters" autocomplete="new-password"><small class="field-error" th:errors="*{password}"></small></label><label>Confirm password<input type="password" th:field="*{confirmPassword}" placeholder="Repeat password" autocomplete="new-password"><small class="field-error" th:errors="*{confirmPassword}"></small></label></div>
+<button class="button button-full" type="submit">Create account <span>→</span></button></form>
+<p class="form-switch">Already registered? <a th:href="@{/login}">Sign in</a></p></section></main>
+<footer class="auth-footer">ClearPath Loans · Student portfolio demonstration</footer></body></html>

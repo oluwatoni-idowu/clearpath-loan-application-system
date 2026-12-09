@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Sign in | ClearPath Loans</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body class="auth-page"><header class="topbar auth-nav"><a class="brand" th:href="@{/}"><span class="brand-mark">C</span><span>clearpath<span class="brand-light">.loans</span></span></a><a class="text-link" th:href="@{/}">← Back to home</a></header>
+<main class="auth-shell"><section class="auth-aside"><div class="aside-orb"></div><span class="eyebrow eyebrow-white">YOUR NEXT STEP, MADE CLEAR</span><h1>Welcome back<br>to a clearer<br><span>way forward.</span></h1><p>Sign in to continue your application or review the latest updates from your dashboard.</p><div class="aside-mini"><span>✦</span><div><b>Your progress, in one place</b><small>Applications, status updates and decisions.</small></div></div></section>
+<section class="auth-form-panel"><div class="form-heading"><span class="eyebrow">YOUR ACCOUNT</span><h2>Sign in</h2><p>Enter your details to access your account.</p></div>
+<div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div><div class="alert alert-error" th:if="${pageError}" th:text="${pageError}"></div><div class="alert alert-info" th:if="${param.required}">Please sign in to access that page.</div>
+<form th:action="@{/login}" th:object="${loginForm}" method="post" class="form-stack">
+<label>Email address<input type="email" th:field="*{email}" placeholder="you@example.com" autocomplete="username"><small class="field-error" th:errors="*{email}"></small></label>
+<label>Password<input type="password" th:field="*{password}" placeholder="Enter your password" autocomplete="current-password"><small class="field-error" th:errors="*{password}"></small></label>
+<button class="button button-full" type="submit">Sign in <span>→</span></button></form>
+<div class="demo-credentials"><b>Demo loan officer access</b><span>Email: officer@loanapp.local</span><span>Password: OfficerDemo2026!</span><small>For local demonstration only. Change this password before sharing the project.</small></div>
+<p class="form-switch">New to ClearPath? <a th:href="@{/register}">Create an account</a></p></section></main>
+<footer class="auth-footer">ClearPath Loans · Student portfolio demonstration</footer></body></html>

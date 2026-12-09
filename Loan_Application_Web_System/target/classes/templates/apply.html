@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New loan application | ClearPath Loans</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-page">
+
+<header class="app-topbar">
+    <a class="brand" th:href="@{/customer/dashboard}">
+        <span class="brand-mark">C</span>
+        <span>clearpath<span class="brand-light">.loans</span></span>
+    </a>
+
+    <nav class="app-nav">
+        <a th:href="@{/customer/dashboard}">Overview</a>
+        <a th:href="@{/customer/applications}">My applications</a>
+        <a class="active" th:href="@{/customer/apply}">New application</a>
+    </nav>
+
+    <div class="user-menu">
+        <span class="user-avatar"
+              th:text="${#strings.substring(signedInName,0,1)}">U</span>
+        <span class="user-name" th:text="${signedInName}">User</span>
+        <a class="logout-link" th:href="@{/logout}">Sign out</a>
+    </div>
+</header>
+
+<main class="dashboard-wrap narrow-wrap">
+
+    <div class="page-title-row">
+        <div>
+            <a class="back-link" th:href="@{/customer/dashboard}">
+                ← Back to dashboard
+            </a>
+            <span class="eyebrow">CUSTOMER PORTAL</span>
+            <h1>New loan application</h1>
+            <p>Provide the details below. Your request will be saved for review.</p>
+        </div>
+
+        <div class="step-label">
+            <span>STEP 1 OF 1</span>
+            <div class="progress-track">
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <section class="content-card application-form-card">
+
+        <div class="form-section-heading">
+            <span class="form-section-icon">₦</span>
+            <div>
+                <h2>Loan details</h2>
+                <p>Enter the amount and explain what you need the loan for.</p>
+            </div>
+        </div>
+
+        <form th:action="@{/customer/apply}"
+              th:object="${loanForm}"
+              method="post"
+              class="form-stack loan-form">
+
+            <div class="form-grid">
+
+                <label>
+                    Loan amount (NGN)
+                    <input type="number"
+                           step="0.01"
+                           min="10000"
+                           th:field="*{amount}"
+                           placeholder="e.g. 250000">
+                    <small class="field-error" th:errors="*{amount}"></small>
+                </label>
+
+                <label>
+                    Monthly income (NGN)
+                    <input type="number"
+                           step="0.01"
+                           min="0"
+                           th:field="*{monthlyIncome}"
+                           placeholder="e.g. 150000">
+                    <small class="field-error" th:errors="*{monthlyIncome}"></small>
+                </label>
+
+            </div>
+
+            <div class="form-grid">
+
+                <label>
+                    Employment status
+                    <select th:field="*{employmentStatus}">
+                        <option value="">Choose an option</option>
+                        <option value="Employed">Employed</option>
+                        <option value="Self-employed">Self-employed</option>
+                        <option value="Student">Student</option>
+                        <option value="Unemployed">Unemployed</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <small class="field-error"
+                           th:errors="*{employmentStatus}"></small>
+                </label>
+
+                <label>
+                    Preferred repayment period
+                    <select th:field="*{repaymentMonths}">
+                        <option value="">Choose months</option>
+                        <option value="3">3 months</option>
+                        <option value="6">6 months</option>
+                        <option value="9">9 months</option>
+                        <option value="12">12 months</option>
+                        <option value="18">18 months</option>
+                        <option value="24">24 months</option>
+                        <option value="36">36 months</option>
+                        <option value="48">48 months</option>
+                        <option value="60">60 months</option>
+                    </select>
+                    <small class="field-error"
+                           th:errors="*{repaymentMonths}"></small>
+                </label>
+
+            </div>
+
+            <label>
+                Purpose of the loan
+                <textarea th:field="*{purpose}"
+                          rows="4"
+                          placeholder="Tell us briefly what you intend to use the loan for..."></textarea>
+                <small class="field-hint">
+                    Use at least 10 characters. Maximum 1,000 characters.
+                </small>
+                <small class="field-error" th:errors="*{purpose}"></small>
+            </label>
+
+            <div class="form-note">
+                <span>i</span>
+                <p>
+                    Submitting this form does not mean the loan has been approved.
+                    A loan officer will review the information and update your
+                    application status.
+                </p>
+            </div>
+
+            <div class="form-actions">
+                <a class="button button-outline"
+                   th:href="@{/customer/dashboard}">
+                    Cancel
+                </a>
+
+                <button class="button" type="submit">
+                    Submit application <span>→</span>
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="app-footer">
+    ClearPath Loans
+    <span>Student portfolio demonstration · Not a real lending service</span>
+</footer>
+
+</body>
+</html>
